@@ -1,0 +1,47 @@
+{
+  "created_utc": "2026-12-02T19:24:31+00:00",
+  "training_data": {
+    "train.csv": "5037fa617f83254e506a1c396477db5d84e5e92d2b2c8d59365d2bc4c021d2e6",
+    "test.csv": "41e017fd4d649415bc642c823a670d5edb21a6e4a81bd862260504a15eda9237"
+  },
+  "selected_model": {
+    "deflection_mm": "GP_PHYS",
+    "sigma_vm_mpa": "GP_PHYS",
+    "buckling_factor": "GP",
+    "f_vert_hz": "GP_PHYS",
+    "f_lat_hz": "GP_PHYS"
+  },
+  "std_scale_factor": {
+    "deflection_mm": 2.024186069929955,
+    "sigma_vm_mpa": 1.0,
+    "buckling_factor": 1.4869856654040328,
+    "f_vert_hz": 1.2222333715348446,
+    "f_lat_hz": 1.5908785248137696
+  },
+  "test_mape_pct": {
+    "deflection_mm": 0.09048853803632273,
+    "sigma_vm_mpa": 0.13913788805741478,
+    "buckling_factor": 2.8402517998232697,
+    "f_vert_hz": 0.03184263200228865,
+    "f_lat_hz": 0.03347264101019576
+  },
+  "model_files": {
+    "gp_deflection_mm.joblib": "6b3f47d35e60c2bf5ed04e88ffa55c41047e8fbfd51048c476d6585bb4f28e5f",
+    "gp_sigma_vm_mpa.joblib": "2f1ee01698ca93b8ec40becaa6bd928cac10a01ceaf328c78021e1c01f65ddb3",
+    "gp_buckling_factor.joblib": "0ba2ceb0ed9eab512ea83cd1659a5b412dba1329ecd81fde903fa1ffb52c1e5b",
+    "gp_f_vert_hz.joblib": "f5f2b9884d177468a41ad05bc879a3f09c9016d25ae678a55c26e6c9407bec11",
+    "gp_f_lat_hz.joblib": "b5122f8da1fccfe6e355c29ce8b3346a3728591044791058cf1d2e4d420c9b5f"
+  },
+  "environment": {
+    "python": "3.10.12",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "matplotlib": "3.10.9",
+      "joblib": "1.6.0"
+    }
+  }
+}

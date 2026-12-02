@@ -1,0 +1,57 @@
+{
+  "created_utc": "2026-12-02T18:50:36+00:00",
+  "dataset": "test",
+  "rows": 50,
+  "sampler": "scipy.stats.qmc.LatinHypercube",
+  "n_planned": 50,
+  "seed": 2,
+  "limit": null,
+  "bounds": {
+    "span": [
+      10000.0,
+      25000.0
+    ],
+    "span_to_height": [
+      12.0,
+      22.0
+    ],
+    "width_to_height": [
+      0.35,
+      0.75
+    ],
+    "t_web": [
+      6.0,
+      12.0
+    ],
+    "t_flange": [
+      10.0,
+      30.0
+    ],
+    "capacity_t": [
+      5.0,
+      32.0
+    ],
+    "diaphragm_spacing": [
+      1000.0,
+      3000.0
+    ]
+  },
+  "csv_sha256": "41e017fd4d649415bc642c823a670d5edb21a6e4a81bd862260504a15eda9237",
+  "note": "FEM runs generated on 2026-11-30 with 2 parallel workers (OMP_NUM_THREADS=1); this record was written afterwards in the same environment",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "pandas": "3.0.5",
+      "scikit-learn": "1.9.1",
+      "matplotlib": "3.11.2",
+      "joblib": "1.6.0"
+    },
+    "calculix": {
+      "executable": "/home/claude/tools/ccxenv/bin/ccx",
+      "version": "2.24"
+    }
+  }
+}

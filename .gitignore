@@ -1,0 +1,10 @@
+runs/
+__pycache__/
+*.frd
+*.sta
+*.cvg
+*.12d
+.venv/
+.pytest_cache/
+.venv/
+.pytest_cache/

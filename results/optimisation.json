@@ -1,0 +1,609 @@
+{
+  "task": {
+    "span_mm": 20000.0,
+    "capacity_t": 16.0,
+    "deflection_limit_mm": 26.666666666666668,
+    "stress_limit_mpa": 240.0,
+    "buckling_min": 2.0,
+    "f_vert_min_hz": 3.0,
+    "f_lat_min_hz": 2.0
+  },
+  "optimiser_time_s": 22.613521575927734,
+  "continuous_optimum": {
+    "design": {
+      "span": 20000.0,
+      "web_height": 1302.1646350279996,
+      "flange_width": 455.7719055484943,
+      "t_web": 7.124734972424049,
+      "t_flange": 14.339769625827675,
+      "capacity_t": 16.0,
+      "diaphragm_spacing": 2667.5244671965215
+    },
+    "mass_t": 5.263527406012886
+  },
+  "baseline": {
+    "design": {
+      "span": 20000.0,
+      "web_height": 1250.0,
+      "flange_width": 625.0,
+      "t_web": 8.0,
+      "t_flange": 20.0,
+      "capacity_t": 16.0,
+      "diaphragm_spacing": 2000.0
+    },
+    "mass_t": 7.604687500000001,
+    "surrogate": {
+      "deflection_mm": 18.751883217820573,
+      "sigma_vm_mpa": 64.62188405302707,
+      "buckling_factor": 4.688999551401326,
+      "f_vert_hz": 9.957206797026187,
+      "f_lat_hz": 4.809359749520623
+    },
+    "surrogate_std_log": {
+      "deflection_mm": 0.0014030934009670176,
+      "sigma_vm_mpa": 0.001758782818740112,
+      "buckling_factor": 0.04435965918985131,
+      "f_vert_hz": 0.00011333570782596808,
+      "f_lat_hz": 0.00011669056501324682
+    },
+    "fem": {
+      "deflection_mm": 18.75524,
+      "sigma_vm_mpa": 64.47923404339022,
+      "buckling_factor": 4.455254,
+      "f_vert_hz": 9.957238,
+      "f_lat_hz": 4.809542
+    },
+    "fem_fine_75mm": {
+      "deflection_mm": 18.7577,
+      "sigma_vm_mpa": 64.67401331964875,
+      "buckling_factor": 4.355644,
+      "f_vert_hz": 9.956293,
+      "f_lat_hz": 4.808304
+    },
+    "utilisation_fem_fine": {
+      "deflection": 0.70341375,
+      "stress": 0.26947505549853645,
+      "buckling": 0.45917434941882307,
+      "f_vert": 0.30131696606357405,
+      "f_lat": 0.41594707822134375
+    }
+  },
+  "optimum": {
+    "design": {
+      "span": 20000.0,
+      "web_height": 1340.0,
+      "flange_width": 470.0,
+      "t_web": 8.0,
+      "t_flange": 12.0,
+      "capacity_t": 16.0,
+      "diaphragm_spacing": 2857.1428571428573
+    },
+    "mass_t": 5.453451520000001,
+    "surrogate": {
+      "deflection_mm": 26.269577078884062,
+      "sigma_vm_mpa": 99.49245296458153,
+      "buckling_factor": 2.3947578552789963,
+      "f_vert_hz": 9.671976814780418,
+      "f_lat_hz": 4.011403630000301
+    },
+    "surrogate_std_log": {
+      "deflection_mm": 0.001587680020393121,
+      "sigma_vm_mpa": 0.0018186524380634707,
+      "buckling_factor": 0.06379718905706985,
+      "f_vert_hz": 0.0004081202376056869,
+      "f_lat_hz": 0.00036311895594731393
+    },
+    "fem": {
+      "deflection_mm": 26.27585,
+      "sigma_vm_mpa": 99.58719685411823,
+      "buckling_factor": 2.295062,
+      "f_vert_hz": 9.67806,
+      "f_lat_hz": 4.013037
+    },
+    "fem_fine_75mm": {
+      "deflection_mm": 26.27823,
+      "sigma_vm_mpa": 99.6632862523641,
+      "buckling_factor": 2.260591,
+      "f_vert_hz": 9.677432,
+      "f_lat_hz": 4.012125
+    },
+    "utilisation_fem_fine": {
+      "deflection": 0.985433625,
+      "stress": 0.41526369271818375,
+      "buckling": 0.8847243928689446,
+      "f_vert": 0.30999959493386264,
+      "f_lat": 0.49848895535408294
+    }
+  },
+  "mass_saving_pct": 28.288289032258064,
+  "design_chart": {
+    "time_s": 528.3919041156769,
+    "curves": {
+      "5": [
+        {
+          "span": 10000.0,
+          "mass_t": 0.9265512000000001,
+          "design": {
+            "span": 10000.0,
+            "web_height": 600.0,
+            "flange_width": 210.0,
+            "t_web": 6.0,
+            "t_flange": 10.0,
+            "capacity_t": 5.0,
+            "diaphragm_spacing": 3333.3333333333335
+          }
+        },
+        {
+          "span": 12500.0,
+          "mass_t": 1.3823850000000002,
+          "design": {
+            "span": 12500.0,
+            "web_height": 710.0,
+            "flange_width": 250.0,
+            "t_web": 6.0,
+            "t_flange": 10.0,
+            "capacity_t": 5.0,
+            "diaphragm_spacing": 3125.0
+          }
+        },
+        {
+          "span": 15000.0,
+          "mass_t": 1.9159903200000001,
+          "design": {
+            "span": 15000.0,
+            "web_height": 810.0,
+            "flange_width": 290.0,
+            "t_web": 6.0,
+            "t_flange": 10.0,
+            "capacity_t": 5.0,
+            "diaphragm_spacing": 3000.0
+          }
+        },
+        {
+          "span": 17500.0,
+          "mass_t": 2.5073465200000005,
+          "design": {
+            "span": 17500.0,
+            "web_height": 910.0,
+            "flange_width": 320.0,
+            "t_web": 6.0,
+            "t_flange": 10.0,
+            "capacity_t": 5.0,
+            "diaphragm_spacing": 2916.6666666666665
+          }
+        },
+        {
+          "span": 20000.0,
+          "mass_t": 3.2159126400000004,
+          "design": {
+            "span": 20000.0,
+            "web_height": 1010.0,
+            "flange_width": 360.0,
+            "t_web": 6.0,
+            "t_flange": 10.0,
+            "capacity_t": 5.0,
+            "diaphragm_spacing": 2857.1428571428573
+          }
+        },
+        {
+          "span": 22500.0,
+          "mass_t": 3.9749950800000002,
+          "design": {
+            "span": 22500.0,
+            "web_height": 1110.0,
+            "flange_width": 390.0,
+            "t_web": 6.0,
+            "t_flange": 10.0,
+            "capacity_t": 5.0,
+            "diaphragm_spacing": 2812.5
+          }
+        },
+        {
+          "span": 25000.0,
+          "mass_t": 4.95757644,
+          "design": {
+            "span": 25000.0,
+            "web_height": 1170.0,
+            "flange_width": 410.0,
+            "t_web": 6.0,
+            "t_flange": 12.0,
+            "capacity_t": 5.0,
+            "diaphragm_spacing": 3125.0
+          }
+        }
+      ],
+      "10": [
+        {
+          "span": 10000.0,
+          "mass_t": 1.1812680000000002,
+          "design": {
+            "span": 10000.0,
+            "web_height": 750.0,
+            "flange_width": 270.0,
+            "t_web": 6.0,
+            "t_flange": 10.0,
+            "capacity_t": 10.0,
+            "diaphragm_spacing": 3333.3333333333335
+          }
+        },
+        {
+          "span": 12500.0,
+          "mass_t": 1.7302342000000002,
+          "design": {
+            "span": 12500.0,
+            "web_height": 880.0,
+            "flange_width": 310.0,
+            "t_web": 6.0,
+            "t_flange": 10.0,
+            "capacity_t": 10.0,
+            "diaphragm_spacing": 3125.0
+          }
+        },
+        {
+          "span": 15000.0,
+          "mass_t": 2.45571864,
+          "design": {
+            "span": 15000.0,
+            "web_height": 970.0,
+            "flange_width": 340.0,
+            "t_web": 6.0,
+            "t_flange": 12.0,
+            "capacity_t": 10.0,
+            "diaphragm_spacing": 3000.0
+          }
+        },
+        {
+          "span": 17500.0,
+          "mass_t": 3.3446086800000003,
+          "design": {
+            "span": 17500.0,
+            "web_height": 1030.0,
+            "flange_width": 360.0,
+            "t_web": 6.0,
+            "t_flange": 15.0,
+            "capacity_t": 10.0,
+            "diaphragm_spacing": 2916.6666666666665
+          }
+        },
+        {
+          "span": 20000.0,
+          "mass_t": 4.2608544,
+          "design": {
+            "span": 20000.0,
+            "web_height": 1140.0,
+            "flange_width": 400.0,
+            "t_web": 6.0,
+            "t_flange": 15.0,
+            "capacity_t": 10.0,
+            "diaphragm_spacing": 2857.1428571428573
+          }
+        },
+        {
+          "span": 22500.0,
+          "mass_t": 5.62407912,
+          "design": {
+            "span": 22500.0,
+            "web_height": 1160.0,
+            "flange_width": 410.0,
+            "t_web": 6.0,
+            "t_flange": 20.0,
+            "capacity_t": 10.0,
+            "diaphragm_spacing": 2812.5
+          }
+        },
+        {
+          "span": 25000.0,
+          "mass_t": 7.02328824,
+          "design": {
+            "span": 25000.0,
+            "web_height": 1380.0,
+            "flange_width": 490.0,
+            "t_web": 8.0,
+            "t_flange": 12.0,
+            "capacity_t": 10.0,
+            "diaphragm_spacing": 3125.0
+          }
+        }
+      ],
+      "16": [
+        {
+          "span": 10000.0,
+          "mass_t": 1.44073248,
+          "design": {
+            "span": 10000.0,
+            "web_height": 840.0,
+            "flange_width": 310.0,
+            "t_web": 6.0,
+            "t_flange": 12.0,
+            "capacity_t": 16.0,
+            "diaphragm_spacing": 3333.3333333333335
+          }
+        },
+        {
+          "span": 12500.0,
+          "mass_t": 2.1756903000000003,
+          "design": {
+            "span": 12500.0,
+            "web_height": 940.0,
+            "flange_width": 330.0,
+            "t_web": 6.0,
+            "t_flange": 15.0,
+            "capacity_t": 16.0,
+            "diaphragm_spacing": 3125.0
+          }
+        },
+        {
+          "span": 15000.0,
+          "mass_t": 3.1933800000000003,
+          "design": {
+            "span": 15000.0,
+            "web_height": 1000.0,
+            "flange_width": 350.0,
+            "t_web": 6.0,
+            "t_flange": 20.0,
+            "capacity_t": 16.0,
+            "diaphragm_spacing": 3000.0
+          }
+        },
+        {
+          "span": 17500.0,
+          "mass_t": 4.329884160000001,
+          "design": {
+            "span": 17500.0,
+            "web_height": 1220.0,
+            "flange_width": 430.0,
+            "t_web": 8.0,
+            "t_flange": 12.0,
+            "capacity_t": 16.0,
+            "diaphragm_spacing": 2916.6666666666665
+          }
+        },
+        {
+          "span": 20000.0,
+          "mass_t": 5.453451520000001,
+          "design": {
+            "span": 20000.0,
+            "web_height": 1340.0,
+            "flange_width": 470.0,
+            "t_web": 8.0,
+            "t_flange": 12.0,
+            "capacity_t": 16.0,
+            "diaphragm_spacing": 2857.1428571428573
+          }
+        },
+        {
+          "span": 22500.0,
+          "mass_t": 6.9405147000000005,
+          "design": {
+            "span": 22500.0,
+            "web_height": 1400.0,
+            "flange_width": 490.0,
+            "t_web": 8.0,
+            "t_flange": 15.0,
+            "capacity_t": 16.0,
+            "diaphragm_spacing": 2812.5
+          }
+        },
+        {
+          "span": 25000.0,
+          "mass_t": 8.785092,
+          "design": {
+            "span": 25000.0,
+            "web_height": 1420.0,
+            "flange_width": 500.0,
+            "t_web": 8.0,
+            "t_flange": 20.0,
+            "capacity_t": 16.0,
+            "diaphragm_spacing": 3125.0
+          }
+        }
+      ],
+      "25": [
+        {
+          "span": 10000.0,
+          "mass_t": 1.9641328000000002,
+          "design": {
+            "span": 10000.0,
+            "web_height": 840.0,
+            "flange_width": 350.0,
+            "t_web": 6.0,
+            "t_flange": 20.0,
+            "capacity_t": 25.0,
+            "diaphragm_spacing": 3333.3333333333335
+          }
+        },
+        {
+          "span": 12500.0,
+          "mass_t": 2.9010146000000003,
+          "design": {
+            "span": 12500.0,
+            "web_height": 960.0,
+            "flange_width": 340.0,
+            "t_web": 6.0,
+            "t_flange": 25.0,
+            "capacity_t": 25.0,
+            "diaphragm_spacing": 3125.0
+          }
+        },
+        {
+          "span": 15000.0,
+          "mass_t": 3.9343572000000004,
+          "design": {
+            "span": 15000.0,
+            "web_height": 1200.0,
+            "flange_width": 420.0,
+            "t_web": 8.0,
+            "t_flange": 15.0,
+            "capacity_t": 25.0,
+            "diaphragm_spacing": 3000.0
+          }
+        },
+        {
+          "span": 17500.0,
+          "mass_t": 5.159167580000001,
+          "design": {
+            "span": 17500.0,
+            "web_height": 1340.0,
+            "flange_width": 470.0,
+            "t_web": 8.0,
+            "t_flange": 15.0,
+            "capacity_t": 25.0,
+            "diaphragm_spacing": 2916.6666666666665
+          }
+        },
+        {
+          "span": 20000.0,
+          "mass_t": 6.883482880000001,
+          "design": {
+            "span": 20000.0,
+            "web_height": 1380.0,
+            "flange_width": 490.0,
+            "t_web": 8.0,
+            "t_flange": 20.0,
+            "capacity_t": 25.0,
+            "diaphragm_spacing": 2857.1428571428573
+          }
+        },
+        {
+          "span": 22500.0,
+          "mass_t": 8.860923000000001,
+          "design": {
+            "span": 22500.0,
+            "web_height": 1430.0,
+            "flange_width": 500.0,
+            "t_web": 8.0,
+            "t_flange": 25.0,
+            "capacity_t": 25.0,
+            "diaphragm_spacing": 2812.5
+          }
+        },
+        {
+          "span": 25000.0,
+          "mass_t": 11.182419200000002,
+          "design": {
+            "span": 25000.0,
+            "web_height": 1600.0,
+            "flange_width": 560.0,
+            "t_web": 10.0,
+            "t_flange": 20.0,
+            "capacity_t": 25.0,
+            "diaphragm_spacing": 3125.0
+          }
+        }
+      ],
+      "32": [
+        {
+          "span": 10000.0,
+          "mass_t": 2.4043231200000004,
+          "design": {
+            "span": 10000.0,
+            "web_height": 840.0,
+            "flange_width": 390.0,
+            "t_web": 6.0,
+            "t_flange": 25.0,
+            "capacity_t": 32.0,
+            "diaphragm_spacing": 3333.3333333333335
+          }
+        },
+        {
+          "span": 12500.0,
+          "mass_t": 3.435474,
+          "design": {
+            "span": 12500.0,
+            "web_height": 1050.0,
+            "flange_width": 420.0,
+            "t_web": 8.0,
+            "t_flange": 20.0,
+            "capacity_t": 32.0,
+            "diaphragm_spacing": 3125.0
+          }
+        },
+        {
+          "span": 15000.0,
+          "mass_t": 4.4768550000000005,
+          "design": {
+            "span": 15000.0,
+            "web_height": 1250.0,
+            "flange_width": 530.0,
+            "t_web": 8.0,
+            "t_flange": 15.0,
+            "capacity_t": 32.0,
+            "diaphragm_spacing": 3000.0
+          }
+        },
+        {
+          "span": 17500.0,
+          "mass_t": 6.244518,
+          "design": {
+            "span": 17500.0,
+            "web_height": 1410.0,
+            "flange_width": 500.0,
+            "t_web": 10.0,
+            "t_flange": 15.0,
+            "capacity_t": 32.0,
+            "diaphragm_spacing": 2916.6666666666665
+          }
+        },
+        {
+          "span": 20000.0,
+          "mass_t": 7.885796000000001,
+          "design": {
+            "span": 20000.0,
+            "web_height": 1550.0,
+            "flange_width": 550.0,
+            "t_web": 10.0,
+            "t_flange": 15.0,
+            "capacity_t": 32.0,
+            "diaphragm_spacing": 2857.1428571428573
+          }
+        },
+        {
+          "span": 22500.0,
+          "mass_t": 10.07632908,
+          "design": {
+            "span": 22500.0,
+            "web_height": 1590.0,
+            "flange_width": 560.0,
+            "t_web": 10.0,
+            "t_flange": 20.0,
+            "capacity_t": 32.0,
+            "diaphragm_spacing": 2812.5
+          }
+        },
+        {
+          "span": 25000.0,
+          "mass_t": 12.665868240000002,
+          "design": {
+            "span": 25000.0,
+            "web_height": 1640.0,
+            "flange_width": 580.0,
+            "t_web": 10.0,
+            "t_flange": 25.0,
+            "capacity_t": 32.0,
+            "diaphragm_spacing": 3125.0
+          }
+        }
+      ]
+    },
+    "fem_checks": [
+      {
+        "capacity_t": 5,
+        "span": 12500.0,
+        "max_utilisation_fem": 0.9654714,
+        "governing": "deflection"
+      },
+      {
+        "capacity_t": 16,
+        "span": 20000.0,
+        "max_utilisation_fem": 0.9853443749999999,
+        "governing": "deflection"
+      },
+      {
+        "capacity_t": 32,
+        "span": 25000.0,
+        "max_utilisation_fem": 0.9821133,
+        "governing": "deflection"
+      }
+    ]
+  }
+}
