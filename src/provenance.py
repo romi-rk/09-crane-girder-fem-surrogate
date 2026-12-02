@@ -17,12 +17,17 @@ import subprocess
 PACKAGES = ["numpy", "scipy", "pandas", "scikit-learn", "matplotlib", "joblib"]
 
 
+TEXT_TYPES = (".csv", ".json", ".inp", ".dat", ".md", ".txt", ".py")
+
+
 def sha256(path: str) -> str:
-    h = hashlib.sha256()
+    """SHA256 of a file. Text files are hashed with LF line endings, so the hash stays the
+    same when Git on Windows converts line endings (REVIEW.md, D14)."""
     with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        data = f.read()
+    if path.lower().endswith(TEXT_TYPES):
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 @functools.lru_cache(maxsize=None)

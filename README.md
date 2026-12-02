@@ -1,5 +1,7 @@
 # FEM Surrogate Models for Overhead Crane Box Girders
 
+[![tests](https://github.com/romi-rk/09-crane-girder-fem-surrogate/actions/workflows/tests.yml/badge.svg)](https://github.com/romi-rk/09-crane-girder-fem-surrogate/actions/workflows/tests.yml)
+
 **CalculiX shell FEM + machine learning surrogates + uncertainty aware design optimisation**
 
 A complete, reproducible pipeline that replaces a 37 second shell FEM analysis of a crane box girder with a machine learning surrogate that answers in about 60 microseconds (several hundred thousand times faster), then uses it to find the lightest girder that still meets deflection, stress, buckling and frequency requirements. Every optimised design is checked again with FEM.
@@ -11,7 +13,7 @@ A complete, reproducible pipeline that replaces a 37 second shell FEM analysis o
 | | |
 |---|---|
 | FEM model | CalculiX, 8 node shell elements (S8R), static + linear buckling + modal analysis in one run |
-| Verification | Deflection within 0.2 %, bottom flange stress within 1.6 %, frequencies within 3 % of Timoshenko beam theory; mesh convergence study |
+| Verification | Shell element checked against NAFEMS LE1 and exact plate buckling and vibration solutions (all within 1.1 %); girder within 0.2 % (deflection), 1.6 % (stress) and 3 % (frequencies) of Timoshenko beam theory; mesh convergence study |
 | Design space | 7 parameters (span 10 to 25 m, web height, flange width, web and flange thickness, capacity 5 to 32 t, diaphragm spacing) |
 | Training data | 200 FEM runs (Latin hypercube), 50 separate FEM runs for testing |
 | Surrogate accuracy on unseen designs | Deflection 0.09 %, stress 0.14 %, frequencies 0.03 %, local buckling factor 2.8 % mean error |
@@ -19,7 +21,7 @@ A complete, reproducible pipeline that replaces a 37 second shell FEM analysis o
 | Speed | About 60 µs per design (all five results) vs about 20 to 40 s per FEM analysis |
 | Design optimisation | 20 m / 16 t girder: **7.60 t → 5.45 t (28 % lighter)**, all limits met in a fine mesh FEM check |
 | Design chart | 35 optimal girders (5 capacities × 7 spans) in 8.8 minutes |
-| Quality assurance | Written requirements, 31 automated tests, provenance records, review record |
+| Quality assurance | Written requirements, 40 automated tests run on every push (GitHub Actions), provenance records, review record |
 
 ## Why this project
 
@@ -32,6 +34,7 @@ The project also asks an honest question: **where does machine learning actually
 ```
 girder_model.py      parametric S8R shell mesh and CalculiX input deck
 run_fem.py           runs CalculiX and parses deflection, stress, buckling factor, frequencies
+benchmarks.py        shell element verification: NAFEMS LE1, plate buckling, plate vibration
 verify_model.py      mesh convergence + comparison with Timoshenko beam theory
 generate_dataset.py  Latin hypercube design of experiments, parallel FEM runs
 features.py          physics based input features (slenderness ratios, beam theory results)
@@ -56,6 +59,25 @@ visualize_model.py   model and mode shape figure
 | Element size | min(150 mm, web height / 7) |
 
 ## 2. Verification
+
+Verification happens on two levels: first the shell element and the solver on problems with known answers, then the girder model itself.
+
+**Element and solver verification.** The girder model relies on the S8R shell for stress, linear buckling and natural frequencies. Each is checked on a classic benchmark with an exact or reference solution, on three mesh levels:
+
+| Benchmark | Reference | S8R result, finest mesh | Pass limit |
+|---|---|---|---|
+| NAFEMS LE1 elliptic membrane, σ_yy at point D | 92.7 MPa | 91.72 MPa (−1.05 %) | 2 % |
+| Simply supported square plate under compression, k = 4 | 75.92 MPa | 75.26 MPa (−0.87 %) | 1.5 % |
+| Simply supported square plate, first natural frequency | 49.17 Hz | 48.96 Hz (−0.43 %) | 1 % |
+
+![Benchmarks](results/figures/benchmarks.png)
+
+Two findings came out of this:
+
+* **S8R converges slowly for peak stresses.** At the LE1 stress concentration, the reduced integration S8R needs 512 elements for −1 %, while the fully integrated S8 is within 0.4 % at 128 elements. The girder model is not affected, because its stress output is an element mean away from junctions, and that converges within 0.4 % (mesh study below).
+* **Request several buckling factors.** With only one buckling factor requested, the CalculiX eigenvalue solver missed the lowest plate mode on fine meshes (+47 % error). The benchmarks request four. The girder model requests two; checked on six designs, requesting six instead changes the buckling factor by at most 0.38 %, well below the surrogate error (REVIEW.md, D13).
+
+The plate results are about 0.9 % softer than thin plate theory in both buckling and frequency (frequency scales with the square root of stiffness: −0.87 % vs −0.43 %). That consistent offset is expected for a shell element expanded to 3D, and it is small compared to the other model uncertainties.
 
 **Mesh convergence.** Deflection, stress and frequencies change by less than 0.4 % between 250 mm and 75 mm elements. The local buckling factor needs a finer mesh: at the chosen size it is 3.8 % higher than the 75 mm result. This is why the final optimised design is checked again with a 75 mm mesh. A first version with linear S4 elements did not converge for buckling at all, which led to the switch to quadratic S8R elements.
 
@@ -145,12 +167,13 @@ This is a methods demonstration, not a certified crane design tool.
 
 ## Quality assurance
 
-**Verification vs validation.** *Verification* asks whether the model solves its equations correctly. Here that means comparison with Timoshenko beam theory, a mesh convergence study, a regression test of a reference girder and a hand calculation. *Validation* asks whether the model matches the real crane, which needs measurements (for example strain gauges and deflection under a test load). This project is **verified, not validated**.
+**Verification vs validation.** *Verification* asks whether the model solves its equations correctly. Here that means element benchmarks with known answers (NAFEMS LE1, exact plate solutions), comparison with Timoshenko beam theory, a mesh convergence study, a regression test of a reference girder and a hand calculation. *Validation* asks whether the model matches the real crane, which needs measurements (for example strain gauges and deflection under a test load). This project is **verified, not validated**.
 
 | Document or tool | Content |
 |---|---|
 | [REQUIREMENTS.md](REQUIREMENTS.md) | What the tool computes, valid inputs, acceptance criteria, and which test checks which requirement |
-| [tests/](tests) | 31 automated tests: input checks, mesh and load checks, regression, beam theory, provenance, end to end check of the optimum |
+| [tests/](tests) | 40 automated tests: input checks, mesh and load checks, element benchmarks, regression, beam theory, provenance hashes, end to end check of the optimum |
+| [GitHub Actions](.github/workflows/tests.yml) | On every push, a fresh Ubuntu machine installs CalculiX and the exact package versions (`requirements_ci.txt`) and runs all 40 tests; the badge at the top shows the result |
 | Provenance records | JSON files with time, Python, package and CalculiX versions and SHA256 hashes: `data/*_provenance.json`, `results/models/provenance.json`, one per kept FEM run, and inside `results/optimisation.json` |
 | [REVIEW.md](REVIEW.md) | Why each modelling decision was taken and why each result was accepted |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
@@ -159,13 +182,14 @@ Invalid designs (negative or zero thickness, plates too thick for a shell model,
 
 ## How to run
 
-Requirements: Python 3.10 or newer, and the CalculiX solver `ccx` (tested with 2.17 and 2.24; available from the conda forge channel as package `calculix` or from most Linux distributions).
+Requirements: Python 3.10 or newer, and the CalculiX solver `ccx` (tested with 2.17, 2.21 and 2.24; available from the conda forge channel as package `calculix` or from most Linux distributions).
 
 ```bash
 pip install numpy scipy pandas scikit_learn matplotlib joblib pytest
 export CCX=/path/to/ccx          # only needed if ccx is not on the PATH
 
 cd src
+python benchmarks.py                        # element benchmarks (about 1 min)
 python verify_model.py                      # mesh study and beam theory check (about 5 min)
 python generate_dataset.py train 260 1 200  # 200 FEM runs (about 80 min on 2 cores)
 python generate_dataset.py test 50 2        # 50 FEM test runs (about 20 min)
@@ -174,7 +198,7 @@ python optimize_design.py                   # optimisation, design chart, FEM ch
 python visualize_model.py                   # model figure
 
 cd ..
-pytest                                      # all 31 tests (about 1 to 2 min)
+pytest                                      # all 40 tests (about 1 to 2 min)
 pytest -m "not fem"                         # only the fast tests, no CalculiX needed
 ```
 
@@ -184,11 +208,12 @@ The FEM results used for this README are included in `data/`, so `train_surrogat
 
 ```
 data/            train.csv (200 FEM runs), test.csv (50 FEM runs)
-results/         metrics.json, verification.json, optimisation.json
+results/         metrics.json, verification.json, benchmarks.json, optimisation.json
 results/models   trained surrogates (joblib), uncertainty calibration, provenance
 results/figures  all figures shown above
 src/             all source code
 tests/           automated tests (pytest)
+.github/         GitHub Actions workflow (runs all tests on every push)
 REQUIREMENTS.md  requirements and acceptance criteria
 REVIEW.md        review record of decisions
 CHANGELOG.md     version history

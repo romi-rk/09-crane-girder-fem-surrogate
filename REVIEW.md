@@ -16,9 +16,13 @@ Why each modelling decision was taken and why each result was accepted. Newest e
 | D10 | 30.11.2026 | Design chart accepted | Three FEM spot checks: utilisations 0.965 to 0.985, all within the limit, all governed by deflection | Accepted |
 | D11 | 02.12.2026 | Result parser made independent of the CalculiX version | CalculiX 2.17 does not write the "S T E P" lines; the parser now uses the result section headers. Reference results identical with 2.17 and 2.24 | Accepted |
 | D12 | 02.12.2026 | Input validation, result plausibility check, provenance records and automated tests added | 31 tests pass with CalculiX 2.17 (REQUIREMENTS.md, section 7) | Accepted |
+| D13 | 02.12.2026 | Shell element verified on NAFEMS LE1 and exact plate solutions (src/benchmarks.py) | All within the limits (−1.05 %, −0.87 %, −0.43 %). Findings: (a) S8R converges slowly for peak stresses at concentrations; the girder stress output avoids concentrations, so it is not affected. (b) With only one buckling factor requested, CalculiX missed the lowest plate mode on fine meshes (+47 %); benchmarks now request four. The girder model requests two: on six designs (reference, the two lowest buckling factors in the dataset, three random) requesting six changed the result by at most 0.38 %, so the existing 250 FEM runs are kept | Accepted |
+| D14 | 02.12.2026 | Provenance hashes of text files computed with LF line endings | Git on Windows converted the CSV files from CRLF to LF on commit; the content was identical but the stored hashes no longer matched. Text files are now hashed after line ending normalisation, CSV files are written with LF, and .gitattributes fixes LF in the repository. Model file hashes were unaffected | Accepted |
+| D15 | 02.12.2026 | Continuous integration with GitHub Actions | All 40 tests pass in a simulated CI environment (Python 3.10, CalculiX 2.21, package versions from results/models/provenance.json) | Accepted |
 
 ## Open points
 
 * No validation against measurements on a real crane.
 * Linear buckling only; a geometrically and materially nonlinear analysis with imperfections would give lower, more realistic limit loads.
 * Buckling surrogate error up to 9 % for single designs; a plate buckling input feature could reduce this.
+* The girder model requests two buckling factors; a future dataset should request four, as the benchmarks do.

@@ -1,0 +1,137 @@
+{
+  "created_utc": "2026-12-02T21:27:07+00:00",
+  "benchmarks": {
+    "LE1": {
+      "label": "NAFEMS LE1, sigma_yy at D, S8R [MPa]",
+      "reference": 92.7,
+      "tolerance_pct": 2.0,
+      "levels": [
+        {
+          "n_elems": 32,
+          "value": 86.2317,
+          "level": 8,
+          "error_pct": -6.97766990291262
+        },
+        {
+          "n_elems": 128,
+          "value": 90.012,
+          "level": 16,
+          "error_pct": -2.8996763754045363
+        },
+        {
+          "n_elems": 512,
+          "value": 91.723,
+          "level": 32,
+          "error_pct": -1.0539374325782114
+        }
+      ],
+      "passed": true
+    },
+    "LE1_S8": {
+      "label": "NAFEMS LE1, sigma_yy at D, S8 for comparison [MPa]",
+      "reference": 92.7,
+      "tolerance_pct": 2.0,
+      "levels": [
+        {
+          "n_elems": 32,
+          "value": 91.1253,
+          "level": 8,
+          "error_pct": -1.6987055016181252
+        },
+        {
+          "n_elems": 128,
+          "value": 93.0322,
+          "level": 16,
+          "error_pct": 0.35836030204963176
+        },
+        {
+          "n_elems": 512,
+          "value": 93.0494,
+          "level": 32,
+          "error_pct": 0.3769147788565297
+        }
+      ],
+      "passed": true
+    },
+    "BUCK": {
+      "label": "Square plate buckling, sigma_cr [MPa]",
+      "reference": 75.92003385453353,
+      "tolerance_pct": 1.5,
+      "levels": [
+        {
+          "n_elems": 16,
+          "value": 74.45942,
+          "level": 4,
+          "error_pct": -1.9238846196145576
+        },
+        {
+          "n_elems": 64,
+          "value": 75.12489,
+          "level": 8,
+          "error_pct": -1.0473439145944896
+        },
+        {
+          "n_elems": 256,
+          "value": 75.26321,
+          "level": 16,
+          "error_pct": -0.8651522150161739
+        }
+      ],
+      "passed": true
+    },
+    "FREQ": {
+      "label": "Square plate, first natural frequency [Hz]",
+      "reference": 49.17149044999872,
+      "tolerance_pct": 1.0,
+      "levels": [
+        {
+          "n_elems": 16,
+          "value": 48.72782,
+          "higher_modes": [
+            126.9888,
+            126.9888
+          ],
+          "level": 4,
+          "error_pct": -0.9022920516307709
+        },
+        {
+          "n_elems": 64,
+          "value": 48.91502,
+          "higher_modes": [
+            122.6319,
+            122.6319
+          ],
+          "level": 8,
+          "error_pct": -0.5215836405437435
+        },
+        {
+          "n_elems": 256,
+          "value": 48.95846,
+          "higher_modes": [
+            122.5216,
+            122.5216
+          ],
+          "level": 16,
+          "error_pct": -0.4332397656632847
+        }
+      ],
+      "passed": true
+    }
+  },
+  "environment": {
+    "python": "3.10.12",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.35",
+    "packages": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.7.2",
+      "matplotlib": "3.10.9",
+      "joblib": "1.6.0"
+    },
+    "calculix": {
+      "executable": "/usr/bin/ccx",
+      "version": "2.17"
+    }
+  }
+}

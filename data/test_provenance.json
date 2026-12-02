@@ -36,7 +36,7 @@
       3000.0
     ]
   },
-  "csv_sha256": "41e017fd4d649415bc642c823a670d5edb21a6e4a81bd862260504a15eda9237",
+  "csv_sha256": "6c14a3c7ac008ae430c8505d79283df2ea02d12bfa661e20574753beba8c9a08",
   "note": "FEM runs generated on 2026-11-30 with 2 parallel workers (OMP_NUM_THREADS=1); this record was written afterwards in the same environment",
   "environment": {
     "python": "3.13.18",

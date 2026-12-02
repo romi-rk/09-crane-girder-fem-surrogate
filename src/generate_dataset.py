@@ -78,7 +78,7 @@ def main(tag: str, n: int, seed: int, limit: int | None = None, workers: int = 2
                 continue
             new = not os.path.exists(out)
             with open(out, "a", newline="") as f:
-                w = csv.DictWriter(f, fieldnames=list(row))
+                w = csv.DictWriter(f, fieldnames=list(row), lineterminator="\n")
                 if new:
                     w.writeheader()
                 w.writerow(row)

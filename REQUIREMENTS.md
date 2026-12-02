@@ -57,11 +57,13 @@ A run whose result is missing, not finite or not positive is treated as a failur
 | R6 | Domain check | Designs outside section 2 are reported |
 | R7 | Surrogate accuracy on 50 unseen FEM runs | Mean error below 1 % for deflection, stress and frequencies and below 5 % for buckling; at least 90 % of the test results inside the calibrated 95 % interval |
 | R8 | Provenance | Every kept FEM run, every dataset and every trained model set has a JSON record with time, package versions, CalculiX version and SHA256 hashes of the input and result files |
+| V3 | Element and solver verification | S8R shell within 2 % of NAFEMS LE1 (σ_yy at D), within 1.5 % of the exact buckling stress and within 1 % of the exact first natural frequency of a simply supported square plate, on the finest benchmark mesh |
+| R10 | Reproducibility of records | The SHA256 hashes in the provenance records match the files in the repository; text files are hashed with LF line endings so Git line ending conversion does not change them |
 | R9 | End to end | The optimised design passes an independent FEM check with every utilisation ≤ 1.0, and the surrogate agrees with that FEM result within 2 % (10 % for buckling) |
 
 ## 6. Out of scope
 
-This is a methods demonstration. It does not perform a crane girder proof according to EN 13001 or EN 1993: no load combinations, fatigue, wheel load introduction details, lateral torsional stability, imperfections or plasticity. The limits used by the optimiser are screening values. The model is **verified** (against theory and mesh refinement) but **not validated** against measurements (see README).
+This is a methods demonstration. It does not perform a crane girder proof according to EN 13001 or EN 1993: no load combinations, fatigue, wheel load introduction details, lateral torsional stability, imperfections or plasticity. The limits used by the optimiser are screening values. The model is **verified** (element benchmarks, beam theory and mesh refinement) but **not validated** against measurements (see README).
 
 ## 7. Traceability
 
@@ -78,3 +80,5 @@ This is a methods demonstration. It does not perform a crane girder proof accord
 | R7 | `tests/test_surrogate.py::test_surrogate_reproduces_reference_fem`, `test_reported_test_accuracy_meets_requirement`, `test_uncertainty_calibration_factors` |
 | R8 | `tests/test_fem.py::test_provenance_written` |
 | R9 | `tests/test_fem.py::test_end_to_end_optimum_passes_fem_check` |
+| V3 | `tests/test_benchmarks.py`, `src/benchmarks.py` (results/benchmarks.json) |
+| R10 | `tests/test_provenance.py` |

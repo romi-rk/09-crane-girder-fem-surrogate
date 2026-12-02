@@ -1,8 +1,8 @@
 {
   "created_utc": "2026-12-02T19:24:31+00:00",
   "training_data": {
-    "train.csv": "5037fa617f83254e506a1c396477db5d84e5e92d2b2c8d59365d2bc4c021d2e6",
-    "test.csv": "41e017fd4d649415bc642c823a670d5edb21a6e4a81bd862260504a15eda9237"
+    "train.csv": "e197a06629b90c8898625b9326627e8dcd382b58dad7983ef434c189a15867e8",
+    "test.csv": "6c14a3c7ac008ae430c8505d79283df2ea02d12bfa661e20574753beba8c9a08"
   },
   "selected_model": {
     "deflection_mm": "GP_PHYS",
@@ -43,5 +43,6 @@
       "matplotlib": "3.10.9",
       "joblib": "1.6.0"
     }
-  }
+  },
+  "note": "training_data hashes recomputed on 02.12.2026 with LF line endings (REVIEW.md, D14); the files themselves are unchanged"
 }

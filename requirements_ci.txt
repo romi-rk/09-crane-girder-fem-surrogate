@@ -1,0 +1,9 @@
+# Exact versions used to train the stored models (results/models/provenance.json).
+# Used by the GitHub Actions workflow so the saved surrogates load without version warnings.
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+scikit-learn==1.7.2
+matplotlib==3.10.9
+joblib==1.6.0
+pytest==9.2.0

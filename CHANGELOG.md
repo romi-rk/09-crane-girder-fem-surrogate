@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0 (02.12.2026)
+
+* Added element and solver verification (`src/benchmarks.py`): NAFEMS LE1, buckling and vibration of a simply supported square plate, three mesh levels each, with figure and JSON record.
+* Added GitHub Actions workflow: every push installs CalculiX and the exact package versions and runs all tests.
+* Added 9 tests (40 in total): benchmarks and provenance hash checks.
+* Fixed: provenance hashes of text files are now independent of line endings; CSV files are written with LF; `.gitattributes` added.
+* Documented two solver findings in README and REVIEW.md (D13).
+
 ## 1.1.0 (02.12.2026)
 
 * Added REQUIREMENTS.md: inputs, outputs, valid ranges, acceptance criteria and traceability to tests.
